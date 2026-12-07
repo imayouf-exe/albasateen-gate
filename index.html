@@ -384,6 +384,14 @@ thead th .th { display: inline-flex; align-items: center; gap: 8px; }
 thead th .ic { color: var(--muted); }
 tbody th { font-weight: 400; color: var(--muted); width: 22%; font-size: 14px; }
 tbody td { color: var(--text); width: 39%; }
+.type-cards { display: none; gap: 16px; }
+.type-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+.type-card h3 { display: flex; align-items: center; gap: 8px; font-size: 17px; margin-bottom: 8px; }
+.type-card h3 .ic { color: var(--muted); }
+.type-card dl { display: grid; }
+.type-card dl > div { display: grid; gap: 2px; padding-block: 12px; border-top: 1px solid var(--line); }
+.type-card dt { font-size: 13px; color: var(--muted); }
+.type-card dd { font-size: 15px; }
 
 /* Rollout */
 .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; counter-reset: step; }
@@ -436,6 +444,16 @@ tbody td { color: var(--text); width: 39%; }
   .brand-meta { display: none; }
   .plate-big b { font-size: 56px; }
   .phone .screen { height: 640px; }
+  /* In the demo, the reader's own phone is the device: drop the drawn bezel and the inner scroll */
+  .demo .phone { background: none; padding: 0; border-radius: 0; box-shadow: none; max-width: none; }
+  .demo .phone .screen { height: auto; border-radius: 16px; border: 1px solid var(--line); }
+  .demo .screen-bar { display: none; }
+  .demo .app-head { padding-top: 16px; }
+  .demo .app-body { overflow: visible; }
+  .demo .chat-head { padding-top: 12px; }
+  .demo .mail, .demo .gate { max-width: none; }
+  .table-wrap { display: none; }
+  .type-cards { display: grid; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
@@ -526,6 +544,7 @@ tbody td { color: var(--text); width: 39%; }
       <h2 data-t="typesTitle"></h2>
     </div>
     <div class="table-wrap" id="types"></div>
+    <div class="type-cards" id="type-cards"></div>
   </div>
 </section>
 
@@ -1173,6 +1192,8 @@ tbody td { color: var(--text); width: 39%; }
       <thead><tr><th scope="col"><span class="sr"></span></th><th scope="col"><span class="th">${ic("msg")}${t("thVisitor")}</span></th><th scope="col"><span class="th">${ic("link")}${t("thGathering")}</span></th></tr></thead>
       <tbody>${rows.map(([r, v, g]) => `<tr><th scope="row">${t(r)}</th><td>${t(v)}</td><td>${t(g)}</td></tr>`).join("")}</tbody>
     </table>`;
+    document.getElementById("type-cards").innerHTML = [["msg", "thVisitor", 1], ["link", "thGathering", 2]].map(([i, h, col]) =>
+      `<section class="type-card"><h3>${ic(i)}${t(h)}</h3><dl>${rows.map(r => `<div><dt>${t(r[0])}</dt><dd>${t(r[col])}</dd></div>`).join("")}</dl></section>`).join("");
     document.getElementById("steps").innerHTML = ["st1", "st2", "st3", "st4"].map(k => `<li>${t(k)}</li>`).join("");
 
     const heroPass = { kind: "visitor", name: { ar: "سارة القحطاني", en: "Sara Al-Qahtani" }, via: "wa", start: at(0, 19), end: at(0, 22), code: "5HXA", entries: [] };
