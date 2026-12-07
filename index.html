@@ -613,12 +613,13 @@ tbody td { color: var(--text); width: 39%; }
       viaWa: "عبر واتساب", viaEmail: "عبر البريد", viaLink: "رابط مشترك",
       entriesN: "عدد الدخول: {n}",
       fName: "اسم الزائر", fVia: "الإرسال عبر", wa: "واتساب", email: "البريد",
-      fPhone: "رقم الجوال", fEmail: "البريد الإلكتروني", fDate: "التاريخ", fFrom: "من", fTo: "إلى",
-      inviteHint: "يعمل التصريح خلال هذه الفترة فقط، ويمكن إلغاؤه قبلها.",
+      fPhone: "رقم الجوال", fEmail: "البريد الإلكتروني", fExpire: "ينتهي بعد",
+      hrs3: "3 ساعات", hrs6: "6 ساعات", hrs9: "9 ساعات", hrs12: "12 ساعة",
+      inviteHint: "يبدأ التصريح عند الإرسال وينتهي بعد المدة التي تختارها، ويمكن إلغاؤه قبلها.",
       sendBtn: "إرسال التصريح",
       sentToast: "أُرسل التصريح إلى {name} {via}",
       needName: "اكتب اسم الزائر أولًا",
-      gName: "اسم المناسبة", gDate: "اليوم", gStart: "تبدأ الساعة",
+      gName: "اسم المناسبة (اختياري)", gNamePh: "مثال: عشاء العائلة", gDefault: "مناسبة بيت B‑14", gDate: "اليوم", gStart: "تبدأ الساعة",
       gHint: "يعمل الرمز 24 ساعة من وقت البداية لكل من يحمل الرابط، ويُحسب كل دخول.",
       gBtn: "إنشاء تصريح المناسبة", gToast: "أُنشئ تصريح المناسبة. انسخ الرابط وشاركه مع ضيوفك",
       copyLink: "نسخ الرابط", copied: "نُسخ الرابط", copyFail: "حدد الرابط وانسخه يدويًا",
@@ -664,7 +665,7 @@ tbody td { color: var(--text); width: 39%; }
       typesTitle: "نوعان من التصاريح",
       thVisitor: "تصريح زائر", thGathering: "تصريح مناسبة",
       rFor: "لمن", rHow: "كيف يصل", rLong: "مدة الصلاحية", rEntries: "الدخول", rGuard: "ما يراه الحارس", rEnd: "الإلغاء",
-      vFor: "زائر واحد باسمه", vHow: "يرسله النظام برسالة واتساب أو بريد إلكتروني", vLong: "التاريخ والفترة التي يحددها البيت", vEntries: "خلال الفترة فقط", vGuard: "اسم الزائر ورقم البيت", vEnd: "يلغيه البيت في أي وقت",
+      vFor: "زائر واحد باسمه", vHow: "يرسله النظام برسالة واتساب أو بريد إلكتروني", vLong: "من وقت الإرسال لمدة 3 أو 6 أو 9 أو 12 ساعة", vEntries: "حتى تنتهي صلاحيته", vGuard: "اسم الزائر ورقم البيت", vEnd: "يلغيه البيت في أي وقت",
       gFor: "كل ضيوف المناسبة", gHow: "رابط يشاركه البيت في محادثاته", gLong: "24 ساعة من وقت البداية", gEntries: "دون حد، ويُحسب كل دخول", gGuard: "ضيف مناسبة، ورقم البيت، وعدد من دخل", gEnd: "ينهيه البيت في أي وقت",
 
       rollTitle: "خطة التطبيق",
@@ -714,12 +715,13 @@ tbody td { color: var(--text); width: 39%; }
       viaWa: "by WhatsApp", viaEmail: "by email", viaLink: "Shared link",
       entriesN: "{n} entries",
       fName: "Visitor name", fVia: "Send by", wa: "WhatsApp", email: "Email",
-      fPhone: "Mobile number", fEmail: "Email address", fDate: "Date", fFrom: "From", fTo: "Until",
-      inviteHint: "The pass only works during this window, and the house can cancel it before then.",
+      fPhone: "Mobile number", fEmail: "Email address", fExpire: "Expires after",
+      hrs3: "3 hours", hrs6: "6 hours", hrs9: "9 hours", hrs12: "12 hours",
+      inviteHint: "The pass starts when you send it and expires after the time you choose. You can cancel it before then.",
       sendBtn: "Send pass",
       sentToast: "Pass sent to {name} {via}",
       needName: "Enter the visitor's name first",
-      gName: "Gathering name", gDate: "Day", gStart: "Starts at",
+      gName: "Gathering name (optional)", gNamePh: "e.g. Family dinner", gDefault: "Gathering at house B‑14", gDate: "Day", gStart: "Starts at",
       gHint: "The code works for 24 hours from the start for anyone with the link, and every entry is counted.",
       gBtn: "Create gathering pass", gToast: "Gathering pass created. Copy the link and share it with your guests",
       copyLink: "Copy link", copied: "Link copied", copyFail: "Select the link and copy it by hand",
@@ -765,7 +767,7 @@ tbody td { color: var(--text); width: 39%; }
       typesTitle: "Two kinds of pass",
       thVisitor: "Visitor pass", thGathering: "Gathering pass",
       rFor: "For", rHow: "How it arrives", rLong: "How long it works", rEntries: "Entries", rGuard: "What the guard sees", rEnd: "Cancelling",
-      vFor: "One named visitor", vHow: "Sent by the system by WhatsApp or email", vLong: "The date and time window the house sets", vEntries: "Only within the window", vGuard: "The visitor's name and the house number", vEnd: "The house can cancel it at any time",
+      vFor: "One named visitor", vHow: "Sent by the system by WhatsApp or email", vLong: "From when it's sent, for 3, 6, 9 or 12 hours", vEntries: "Until it expires", vGuard: "The visitor's name and the house number", vEnd: "The house can cancel it at any time",
       gFor: "Every guest of the gathering", gHow: "A link the house shares in its own chats", gLong: "24 hours from the start time", gEntries: "No limit, each one counted", gGuard: "Gathering guest, the house number and the count so far", gEnd: "The house can end it at any time",
 
       rollTitle: "Rollout",
@@ -815,6 +817,8 @@ tbody td { color: var(--text); width: 39%; }
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const N = n => (n == null ? "" : typeof n === "string" ? n : n[lang]);
   const first = n => N(n).trim().split(/\s+/)[0] || "";
+  const label = p => N(p.name).trim() || (p.kind === "gathering" ? t("gDefault") : "");
+  const HOURS = [3, 6, 9, 12];
   const HOUR = 36e5;
   const CODE_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
   const newCode = () => Array.from({ length: 4 }, () => CODE_CHARS[Math.floor(Math.random() * CODE_CHARS.length)]).join("");
@@ -836,10 +840,10 @@ tbody td { color: var(--text); width: 39%; }
 
   let passes = [
     { id: "p1", kind: "visitor", name: { ar: "خالد الحربي", en: "Khalid Al-Harbi" }, via: "wa", contact: "+966 55 214 7730", start: activeStart, end: plus(activeStart, 3), code: "7KQ2", entries: [] },
-    { id: "p2", kind: "visitor", name: { ar: "نورة السبيعي", en: "Noura Al-Subaie" }, via: "email", contact: "noura.s@example.com", start: at(1, 16), end: at(1, 19), code: "M4TD", entries: [] },
+    { id: "p2", kind: "visitor", name: { ar: "نورة السبيعي", en: "Noura Al-Subaie" }, via: "email", contact: "noura.s@example.com", start: plus(NOW, -0.5), end: plus(NOW, 5.5), code: "M4TD", entries: [] },
     { id: "p3", kind: "gathering", name: { ar: "عشاء التخرّج", en: "Graduation dinner" }, via: "link", start: at(toThu, 17), end: plus(at(toThu, 17), 24), code: "R9WX", entries: [] },
     { id: "p4", kind: "visitor", name: { ar: "عبدالله العتيبي", en: "Abdullah Al-Otaibi" }, via: "wa", contact: "+966 50 880 1942", start: at(-1, 20), end: at(-1, 23), code: "H2PB", entries: [at(-1, 20, 24)] },
-    { id: "p5", kind: "gathering", name: { ar: "اجتماع العائلة", en: "Family gathering" }, via: "link", start: at(-6, 16), end: plus(at(-6, 16), 24), code: "C6LN", entries: Array.from({ length: 31 }, (_, i) => at(-6, 16, 20 + i * 4)) }
+    { id: "p5", kind: "gathering", name: null, via: "link", start: at(-6, 16), end: plus(at(-6, 16), 24), code: "C6LN", entries: Array.from({ length: 31 }, (_, i) => at(-6, 16, 20 + i * 4)) }
   ];
 
   let log = [
@@ -852,8 +856,8 @@ tbody td { color: var(--text); width: 39%; }
     residents: 5,
     arrival: "on",
     result: null,
-    draft: { name: { ar: "سارة القحطاني", en: "Sara Al-Qahtani" }, via: "wa", phone: "+966 54 377 0215", email: "sara.q@example.com", date: ymd(NOW), from: "19:00", to: "22:00", code: newCode() },
-    gdraft: { name: { ar: "عشاء العائلة", en: "Family dinner" }, date: ymd(at(toFri, 0)), time: "17:00", code: newCode() }
+    draft: { name: { ar: "سارة القحطاني", en: "Sara Al-Qahtani" }, via: "wa", phone: "+966 54 377 0215", email: "sara.q@example.com", hours: 3, code: newCode() },
+    gdraft: { name: "", date: ymd(at(toFri, 0)), time: "17:00", code: newCode() }
   };
 
   /* ---------- Formatting ---------- */
@@ -940,7 +944,7 @@ tbody td { color: var(--text); width: 39%; }
 
   function passCard(p) {
     const g = p.kind === "gathering";
-    const name = N(p.name).trim();
+    const name = label(p);
     return `<article class="pass">
       ${FROND}
       <header class="pass-top">
@@ -967,7 +971,7 @@ tbody td { color: var(--text); width: 39%; }
       ? `<div class="chat-avatar"><span class="plaque plaque-sm" style="font-size:10px;height:18px;padding:0 4px">B14</span></div><div><div class="chat-name">${t("hostChat")}</div><div class="chat-sub">${t("hostSub")}</div></div>`
       : `<div class="chat-avatar"><span class="brand-mark"></span></div><div><div class="chat-name">${t("senderName")}</div><div class="chat-sub">${t("senderSub")}</div></div>`;
     const text = g
-      ? t("msgGathering", { name: `<bdi>${esc(N(p.name) || t("passGathering"))}</bdi>`, until: esc(fWhen(p.end)) })
+      ? t("msgGathering", { name: `<bdi>${esc(label(p))}</bdi>`, until: esc(fWhen(p.end)) })
       : t("msgVisitor", { name: `<bdi>${esc(first(p.name) || "")}</bdi>` });
     return `<div class="phone"><div class="screen chat">
       <div class="screen-bar" style="background:var(--surface)"></div>
@@ -1000,9 +1004,8 @@ tbody td { color: var(--text); width: 39%; }
   /* ---------- Subject shown in columns 2 and 3 ---------- */
   function draftPass() {
     const d = S.draft;
-    const start = parseLocal(d.date, d.from);
-    let end = parseLocal(d.date, d.to);
-    if (end <= start) end = plus(end, 24);
+    const start = new Date();
+    const end = plus(start, d.hours);
     return { id: "draft", kind: "visitor", preview: true, name: d.name, via: d.via, contact: d.via === "wa" ? d.phone : d.email, start, end, code: d.code, entries: [] };
   }
   function draftGathering() {
@@ -1063,7 +1066,7 @@ tbody td { color: var(--text); width: 39%; }
     }
     return `<div><button type="button" class="row" data-sel="${p.id}" aria-pressed="${sel}">
         <span class="row-icon">${ic(icon)}</span>
-        <span style="min-width:0"><span class="row-name"><bdi>${esc(N(p.name))}</bdi></span><span class="row-meta">${esc(meta)}</span></span>
+        <span style="min-width:0"><span class="row-name"><bdi>${esc(label(p))}</bdi></span><span class="row-meta">${esc(meta)}</span></span>
         <span class="status s-${st}">${t("s_" + st)}</span>
       </button>${detail}</div>`;
   }
@@ -1091,10 +1094,8 @@ tbody td { color: var(--text); width: 39%; }
         </div>
       </div>
       ${contactField}
-      <label class="field"><span>${t("fDate")}</span><input id="f-date" type="date" value="${esc(d.date)}"></label>
-      <div class="field-row">
-        <label class="field"><span>${t("fFrom")}</span><input id="f-from" type="time" value="${esc(d.from)}"></label>
-        <label class="field"><span>${t("fTo")}</span><input id="f-to" type="time" value="${esc(d.to)}"></label>
+      <div class="field"><span class="field-label">${t("fExpire")}</span>
+        <div class="seg seg-sm">${HOURS.map(h => `<button type="button" data-hours="${h}" aria-pressed="${d.hours === h}">${t("hrs" + h)}</button>`).join("")}</div>
       </div>
       <p class="hint">${t("inviteHint")}</p>
       <button class="btn btn-primary btn-block" type="submit">${ic("send", "ic-dir")}${t("sendBtn")}</button>
@@ -1105,7 +1106,7 @@ tbody td { color: var(--text); width: 39%; }
     const g = S.gdraft;
     let cells = ""; for (let i = 0; i < 24; i++) cells += "<i></i>";
     return `<form class="form" id="gathering-form" novalidate>
-      <label class="field"><span>${t("gName")}</span><input id="g-name" type="text" autocomplete="off" value="${esc(N(g.name))}"></label>
+      <label class="field"><span>${t("gName")}</span><input id="g-name" type="text" autocomplete="off" placeholder="${esc(t("gNamePh"))}" value="${esc(N(g.name))}"></label>
       <div class="field-row">
         <label class="field"><span>${t("gDate")}</span><input id="g-date" type="date" value="${esc(g.date)}"></label>
         <label class="field"><span>${t("gStart")}</span><input id="g-time" type="time" value="${esc(g.time)}"></label>
@@ -1132,7 +1133,8 @@ tbody td { color: var(--text); width: 39%; }
   function renderGate() {
     const p = subject();
     const el = document.getElementById("gate");
-    const arr = [["on", "arrOn"], ["early", "arrEarly"], ["late", "arrLate"]];
+    const arr = [["on", "arrOn"], ["early", "arrEarly"], ["late", "arrLate"]].filter(a => p.kind === "gathering" || a[0] !== "early");
+    const arrival = p.kind === "visitor" && S.arrival === "early" ? "on" : S.arrival;
     let screen;
     if (p.preview) {
       screen = `<div class="scanner">${t("gatePreview")}</div>`;
@@ -1145,12 +1147,12 @@ tbody td { color: var(--text); width: 39%; }
     el.innerHTML = `<div class="col-state">&nbsp;</div><div class="gate">
       <div class="gate-head">${ic("scan")}<b>${t("gateTitle")}</b><span>${t("gateDevice")}</span></div>
       <div class="field"><span class="field-label">${t("arrive")}</span>
-        <div class="seg seg-sm">${arr.map(([k, l]) => `<button type="button" data-arr="${k}" aria-pressed="${S.arrival === k}">${t(l)}</button>`).join("")}</div>
+        <div class="seg seg-sm">${arr.map(([k, l]) => `<button type="button" data-arr="${k}" aria-pressed="${arrival === k}">${t(l)}</button>`).join("")}</div>
       </div>
       <button type="button" class="btn btn-primary btn-block" data-act="scan" ${p.preview ? "disabled" : ""}>${ic("scan")}${t("scanBtn")}</button>
       ${screen}
       <div class="log"><h3>${t("logTitle")}</h3>
-        <ul>${recent.length ? recent.map(l => `<li><span class="t">${esc(fDay(l.time) === t("today") ? fTime(l.time) : fDay(l.time))}</span><span class="n"><bdi>${esc(N(l.name))}</bdi></span><span class="status ${l.ok ? "s-active" : "s-cancelled"}">${t(l.ok ? "lg_ok" : "lg_no")}</span></li>`).join("") : `<li><span class="empty">${t("logEmpty")}</span></li>`}</ul>
+        <ul>${recent.length ? recent.map(l => `<li><span class="t">${esc(fDay(l.time) === t("today") ? fTime(l.time) : fDay(l.time))}</span><span class="n"><bdi>${esc(label(l))}</bdi></span><span class="status ${l.ok ? "s-active" : "s-cancelled"}">${t(l.ok ? "lg_ok" : "lg_no")}</span></li>`).join("") : `<li><span class="empty">${t("logEmpty")}</span></li>`}</ul>
       </div>
     </div>`;
   }
@@ -1168,7 +1170,7 @@ tbody td { color: var(--text); width: 39%; }
       <p class="res-desc">${esc(desc)}</p>
       <dl class="res-dl">
         <div><dt>${t("dtHouse")}</dt><dd><span class="plaque plaque-sm">B‑14</span></dd></div>
-        <div><dt>${t(g ? "dtGathering" : "dtVisitor")}</dt><dd><bdi>${esc(N(p.name))}</bdi></dd></div>
+        <div><dt>${t(g ? "dtGathering" : "dtVisitor")}</dt><dd><bdi>${esc(label(p))}</bdi></dd></div>
         <div><dt>${t("dtValid")}</dt><dd>${esc(windowText(p))}</dd></div>
         <div><dt>${t("dtArrived")}</dt><dd>${esc(fWhen(r.time))}</dd></div>
       </dl>
@@ -1227,6 +1229,7 @@ tbody td { color: var(--text); width: 39%; }
     if (b.dataset.tab) { S.tab = b.dataset.tab; S.result = null; renderApp(); renderPeers(); return; }
     if (b.dataset.sel) { S.selected = b.dataset.sel; S.result = null; renderApp(); renderPeers(); return; }
     if (b.dataset.via) { S.draft.via = b.dataset.via; renderApp(); renderPeers(); return; }
+    if (b.dataset.hours) { S.draft.hours = Number(b.dataset.hours); renderApp(); renderPeers(); return; }
     if (b.dataset.arr) { S.arrival = b.dataset.arr; S.result = null; renderGate(); return; }
 
     const act = b.dataset.act;
@@ -1257,8 +1260,9 @@ tbody td { color: var(--text); width: 39%; }
     if (act === "scan") {
       const p = subject();
       if (!p || p.preview) return;
-      const time = S.arrival === "early" ? plus(p.start, -2)
-        : S.arrival === "late" ? plus(p.end, 0.5)
+      const arrival = p.kind === "visitor" && S.arrival === "early" ? "on" : S.arrival;
+      const time = arrival === "early" ? plus(p.start, -2)
+        : arrival === "late" ? plus(p.end, 0.5)
         : (new Date() >= p.start && new Date() <= p.end ? new Date() : new Date(p.start.getTime() + 10 * 60000));
       let code;
       if (p.cancelled) code = p.kind === "gathering" ? "ended" : "cancelled";
@@ -1267,7 +1271,7 @@ tbody td { color: var(--text); width: 39%; }
       else code = "ok";
       let n = 0;
       if (code === "ok") { p.entries.push(time); n = p.entries.length; }
-      log.push({ name: p.name, time, ok: code === "ok" });
+      log.push({ name: p.name, kind: p.kind, time, ok: code === "ok" });
       S.result = { id: p.id, code, time, n };
       renderApp(); renderGate();
       return;
@@ -1278,9 +1282,6 @@ tbody td { color: var(--text); width: 39%; }
     const id = e.target.id, v = e.target.value;
     if (id === "f-name") S.draft.name = v;
     else if (id === "f-contact") { if (S.draft.via === "wa") S.draft.phone = v; else S.draft.email = v; }
-    else if (id === "f-date") S.draft.date = v;
-    else if (id === "f-from") S.draft.from = v;
-    else if (id === "f-to") S.draft.to = v;
     else if (id === "g-name") S.gdraft.name = v;
     else if (id === "g-date") S.gdraft.date = v;
     else if (id === "g-time") S.gdraft.time = v;
@@ -1295,13 +1296,13 @@ tbody td { color: var(--text); width: 39%; }
       if (!N(d.name).trim()) { toast(t("needName"), "alert"); document.getElementById("f-name").focus(); return; }
       const p = Object.assign({}, d, { id: "p" + Date.now(), preview: false, sentAt: new Date(), name: N(d.name).trim() });
       passes.unshift(p);
-      S.draft = { name: "", via: S.draft.via, phone: "", email: "", date: S.draft.date, from: S.draft.from, to: S.draft.to, code: newCode() };
+      S.draft = { name: "", via: S.draft.via, phone: "", email: "", hours: S.draft.hours, code: newCode() };
       S.tab = "passes"; S.selected = p.id; S.result = null;
       renderApp(); renderPeers();
       toast(esc(t("sentToast", { name: first(p.name), via: viaText(p.via) })));
     } else if (e.target.id === "gathering-form") {
       const d = draftGathering();
-      const name = N(d.name).trim() || t("passGathering");
+      const name = N(d.name).trim() || null;
       const p = Object.assign({}, d, { id: "p" + Date.now(), preview: false, sentAt: new Date(), name });
       passes.unshift(p);
       S.gdraft = { name: "", date: S.gdraft.date, time: S.gdraft.time, code: newCode() };
