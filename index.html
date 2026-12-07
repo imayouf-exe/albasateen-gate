@@ -1,0 +1,1295 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Al Basateen Gate</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<style>
+/* Layout: a proposal that reads top to bottom, with one wide band where the house, the visitor and the gate sit side by side.
+   The pass is the only rich object; everything around it stays quiet. */
+:root {
+  --bg: #f4f5f1;
+  --surface: #ffffff;
+  --raised: #ecede8;
+  --band: #e8e9e3;
+  --line: rgba(24, 28, 22, 0.09);
+  --line-strong: rgba(24, 28, 22, 0.16);
+  --text: #181b17;
+  --text-2: #51564e;
+  --muted: #676c63;
+  --accent: #1d6b4a;
+  --accent-ink: #1a5f42;
+  --on-accent: #ffffff;
+  --accent-soft: rgba(29, 107, 74, 0.10);
+  --pos: #17784b;
+  --pos-bg: rgba(23, 120, 75, 0.09);
+  --warn: #8a5d0c;
+  --warn-bg: rgba(180, 125, 20, 0.12);
+  --neg: #b3302d;
+  --neg-bg: rgba(200, 50, 45, 0.08);
+  --chat: #e6e7e1;
+  --device: #1c1f1b;
+  --device-edge: #33372f;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 16px 40px rgba(20, 30, 20, 0.12), 0 2px 6px rgba(20, 30, 20, 0.06);
+
+  /* Physical objects keep their own material in both themes */
+  --paper: #fbfaf6;
+  --paper-ink: #17201a;
+  --paper-2: #59615a;
+  --paper-line: rgba(23, 32, 26, 0.14);
+  --plate: #1d6b4a;
+  --plate-hi: #247a55;
+  --plate-ink: #f3f0e4;
+
+  --font-ar: "IBM Plex Sans Arabic", "IBM Plex Sans", "Geeza Pro", "Segoe UI", system-ui, sans-serif;
+  --font-en: "IBM Plex Sans", "IBM Plex Sans Arabic", "Helvetica Neue", "Segoe UI", system-ui, sans-serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121412; --surface: #1a1c1a; --raised: #232622; --band: #0d0f0d;
+    --line: rgba(236, 237, 233, 0.08); --line-strong: rgba(236, 237, 233, 0.15);
+    --text: #ecede9; --text-2: #a8aca4; --muted: #8b8f87;
+    --accent: #6cc59a; --accent-ink: #7fd0a8; --on-accent: #0c1a12; --accent-soft: rgba(108, 197, 154, 0.12);
+    --pos: #62c995; --pos-bg: rgba(98, 201, 149, 0.10); --warn: #e2b55e; --warn-bg: rgba(226, 181, 94, 0.10);
+    --neg: #ef6d68; --neg-bg: rgba(239, 109, 104, 0.10);
+    --chat: #0f110f; --device: #050605; --device-edge: #2c2f2b;
+    --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.3);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121412; --surface: #1a1c1a; --raised: #232622; --band: #0d0f0d;
+  --line: rgba(236, 237, 233, 0.08); --line-strong: rgba(236, 237, 233, 0.15);
+  --text: #ecede9; --text-2: #a8aca4; --muted: #8b8f87;
+  --accent: #6cc59a; --accent-ink: #7fd0a8; --on-accent: #0c1a12; --accent-soft: rgba(108, 197, 154, 0.12);
+  --pos: #62c995; --pos-bg: rgba(98, 201, 149, 0.10); --warn: #e2b55e; --warn-bg: rgba(226, 181, 94, 0.10);
+  --neg: #ef6d68; --neg-bg: rgba(239, 109, 104, 0.10);
+  --chat: #0f110f; --device: #050605; --device-edge: #2c2f2b;
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.3);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-en);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+html[lang="ar"] body { font-family: var(--font-ar); line-height: 1.7; }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1, h2, h3 { font-weight: 500; text-wrap: balance; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+bdi { unicode-bidi: isolate; }
+.num, .tab { font-variant-numeric: tabular-nums; }
+
+.wrap {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+@media (min-width: 720px) {
+  .wrap {
+    padding-left: max(32px, env(safe-area-inset-left, 0px));
+    padding-right: max(32px, env(safe-area-inset-right, 0px));
+  }
+}
+
+/* Icons */
+.ic { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.ic-18 { width: 18px; height: 18px; }
+[dir="rtl"] .ic-dir { transform: scaleX(-1); }
+
+/* The house plate: the signature, used wherever the house is named */
+.plaque {
+  display: inline-flex; align-items: center; justify-content: center;
+  direction: ltr; unicode-bidi: isolate;
+  font-family: var(--font-en); font-weight: 600; font-variant-numeric: tabular-nums;
+  color: var(--plate-ink);
+  background: linear-gradient(180deg, var(--plate-hi), var(--plate));
+  box-shadow: inset 0 0 0 2px var(--plate), inset 0 0 0 3px rgba(243, 240, 228, 0.7), 0 1px 1px rgba(0, 0, 0, 0.18);
+  white-space: nowrap; line-height: 1;
+}
+.plaque-sm { font-size: 12px; height: 24px; padding: 0 8px; border-radius: 5px; }
+.plaque-md { font-size: 15px; height: 32px; padding: 0 10px; border-radius: 6px; }
+
+/* Top bar */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 16px; }
+.brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.brand-mark { width: 28px; height: 20px; border-radius: 4px; background: linear-gradient(180deg, var(--plate-hi), var(--plate)); box-shadow: inset 0 0 0 2px var(--plate), inset 0 0 0 3px rgba(243, 240, 228, 0.7); flex: none; }
+.brand-name { font-size: 17px; font-weight: 600; line-height: 1.2; }
+.brand-meta { font-size: 13px; color: var(--muted); line-height: 1.3; }
+.lang-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  height: 36px; padding: 0 14px; border-radius: 8px;
+  border: 1px solid var(--line-strong); background: var(--surface); color: var(--text);
+  font-size: 14px; transition: background-color 150ms var(--ease);
+}
+.lang-btn:hover { background: var(--raised); }
+.lang-btn .ic { color: var(--muted); }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 44px; padding: 0 20px; border-radius: 10px; border: 1px solid transparent;
+  font-size: 15px; font-weight: 500; text-decoration: none; white-space: nowrap;
+  transition: background-color 150ms var(--ease), border-color 150ms var(--ease), transform 120ms var(--ease);
+}
+.btn:active { transform: scale(0.98); }
+.btn-primary { background: var(--accent); color: var(--on-accent); }
+.btn-primary:hover { background: var(--accent-ink); }
+.btn-primary:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+.btn-quiet { background: var(--surface); color: var(--text); border-color: var(--line-strong); }
+.btn-quiet:hover { background: var(--raised); }
+.btn-sm { height: 32px; padding: 0 12px; font-size: 13px; border-radius: 8px; }
+.btn-danger { color: var(--neg); }
+.btn-block { width: 100%; }
+
+/* Hero */
+.hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 64px; align-items: center; padding-block: 48px 96px; }
+.hero h1 { font-size: 56px; line-height: 1.06; letter-spacing: -0.03em; max-width: 13ch; }
+html[lang="ar"] .hero h1 { font-size: 52px; line-height: 1.32; letter-spacing: 0; max-width: 14ch; }
+.hero-sub { margin-top: 24px; font-size: 18px; line-height: 1.6; color: var(--text-2); max-width: 36rem; }
+html[lang="ar"] .hero-sub { line-height: 1.85; }
+.hero-actions { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; }
+.hero-visual { display: flex; justify-content: center; }
+
+/* Devices */
+.phone {
+  width: 100%; max-width: 360px;
+  background: var(--device); border-radius: 44px; padding: 10px;
+  box-shadow: var(--shadow-lg), inset 0 0 0 1px var(--device-edge);
+}
+.screen { position: relative; border-radius: 34px; overflow: hidden; background: var(--bg); display: flex; flex-direction: column; }
+.screen-bar { flex: none; height: 36px; display: flex; align-items: center; justify-content: center; }
+.screen-bar::before { content: ""; width: 92px; height: 22px; border-radius: 11px; background: var(--device); }
+
+/* Chat (visitor side) */
+.chat { background: var(--chat); }
+.chat-head { display: flex; align-items: center; gap: 12px; padding: 8px 16px 12px; border-bottom: 1px solid var(--line); background: var(--surface); }
+.chat-avatar { width: 36px; height: 36px; border-radius: 18px; display: grid; place-items: center; background: var(--raised); flex: none; }
+.chat-avatar .brand-mark { width: 20px; height: 14px; border-radius: 3px; }
+.chat-name { font-size: 15px; font-weight: 500; line-height: 1.3; }
+.chat-sub { font-size: 12px; color: var(--muted); line-height: 1.3; }
+.chat-body { padding: 16px 12px 20px; display: flex; flex-direction: column; gap: 8px; }
+.day-chip { align-self: center; font-size: 12px; color: var(--muted); background: var(--surface); padding: 2px 10px; border-radius: 6px; }
+.bubble {
+  --notch: var(--surface);
+  align-self: flex-start; width: 92%;
+  background: var(--surface); border-radius: 14px; border-start-start-radius: 4px;
+  padding: 6px; box-shadow: var(--shadow-sm);
+}
+.bubble p { padding: 6px 8px 10px; font-size: 14px; line-height: 1.6; }
+html[lang="ar"] .bubble p { font-size: 15px; line-height: 1.75; }
+.bubble-meta { display: flex; justify-content: flex-end; align-items: center; gap: 4px; padding: 6px 6px 0; font-size: 11px; color: var(--muted); }
+.bubble-meta .ic { width: 14px; height: 14px; color: var(--accent-ink); }
+
+/* Email (visitor side) */
+.mail { --notch: var(--surface); background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow-lg); max-width: 420px; width: 100%; }
+.mail-head { padding: 16px 20px; border-bottom: 1px solid var(--line); display: grid; gap: 4px; font-size: 13px; color: var(--text-2); }
+.mail-head b { font-weight: 500; color: var(--text); }
+.mail-subject { font-size: 16px; color: var(--text); font-weight: 500; margin-top: 4px; }
+.mail-body { padding: 20px; display: grid; gap: 16px; }
+.mail-body p { font-size: 14px; line-height: 1.65; color: var(--text-2); }
+
+/* The pass: the one rich object */
+.pass {
+  position: relative; overflow: hidden;
+  background: var(--paper); color: var(--paper-ink);
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+.pass-frond { position: absolute; top: -18px; inset-inline-end: -14px; width: 150px; height: 120px; pointer-events: none; color: var(--plate); opacity: 0.13; }
+[dir="rtl"] .pass-frond { transform: scaleX(-1); }
+.pass-top { position: relative; display: flex; align-items: center; gap: 10px; padding: 14px 16px 0; }
+.pass-type { font-size: 13px; font-weight: 500; line-height: 1.3; }
+.pass-compound { font-size: 12px; color: var(--paper-2); line-height: 1.3; }
+.pass-main { position: relative; padding: 14px 16px 16px; }
+.pass-name { font-size: 20px; font-weight: 500; line-height: 1.3; overflow-wrap: anywhere; }
+.pass-name.is-empty { color: var(--paper-2); font-weight: 400; }
+.pass-when { margin-top: 4px; font-size: 13px; color: var(--paper-2); }
+.pass-perf { position: relative; height: 0; margin-inline: 14px; border-top: 1.5px dashed var(--paper-line); }
+.pass-perf::before, .pass-perf::after { content: ""; position: absolute; top: -9px; width: 16px; height: 16px; border-radius: 50%; background: var(--notch, var(--bg)); }
+.pass-perf::before { inset-inline-start: -23px; }
+.pass-perf::after { inset-inline-end: -23px; }
+.pass-foot { display: flex; align-items: center; gap: 14px; padding: 14px 16px 16px; }
+.pass-qr { flex: none; width: 104px; height: 104px; }
+.pass-qr svg { display: block; width: 100%; height: 100%; }
+.pass-code { font-family: var(--font-en); font-size: 15px; font-weight: 500; letter-spacing: 0.04em; font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }
+.pass-show { margin-top: 4px; font-size: 12px; line-height: 1.5; color: var(--paper-2); }
+
+/* 24-hour strip */
+.strip { margin-top: 12px; }
+.strip-cells { display: grid; grid-template-columns: repeat(24, 1fr); gap: 2px; }
+.strip-cells i { height: 10px; border-radius: 2px; background: var(--plate); }
+.strip-cells i.gone { background: var(--paper-line); }
+.strip-label { margin-top: 6px; font-size: 12px; color: var(--paper-2); }
+
+/* Sections */
+.section { padding-block: 80px; }
+.section-head { display: grid; gap: 12px; max-width: 40rem; margin-bottom: 40px; }
+.section h2 { font-size: 32px; line-height: 1.2; letter-spacing: -0.015em; }
+html[lang="ar"] .section h2 { line-height: 1.4; letter-spacing: 0; }
+.lede { font-size: 17px; color: var(--text-2); line-height: 1.65; }
+html[lang="ar"] .lede { line-height: 1.85; }
+.rule { border: 0; border-top: 1px solid var(--line); margin: 0; }
+
+/* Problem */
+.split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; align-items: start; }
+.split .section-head { margin-bottom: 0; }
+.frictions li { display: flex; gap: 16px; align-items: flex-start; padding-block: 20px; border-top: 1px solid var(--line); font-size: 18px; line-height: 1.5; }
+.frictions li:last-child { border-bottom: 1px solid var(--line); }
+.frictions .ic { margin-top: 4px; color: var(--muted); }
+html[lang="ar"] .frictions li { line-height: 1.7; }
+
+/* House account */
+.house { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; align-items: center; }
+.plate-scene { display: grid; place-items: center; padding: 48px 24px; border-radius: 20px; background: var(--raised); }
+.plate-big {
+  position: relative; width: min(100%, 300px); aspect-ratio: 2 / 1; max-width: 100%;
+  border-radius: 14px; display: grid; place-items: center;
+  background: linear-gradient(180deg, var(--plate-hi), var(--plate) 70%);
+  box-shadow: inset 0 0 0 6px var(--plate), inset 0 0 0 8px rgba(243, 240, 228, 0.75), inset 0 1px 0 9px rgba(255, 255, 255, 0.04), 0 2px 2px rgba(0, 0, 0, 0.18), 0 18px 30px rgba(10, 30, 20, 0.22);
+  color: var(--plate-ink); direction: ltr;
+}
+.plate-big b { font-family: var(--font-en); font-size: 72px; font-weight: 500; letter-spacing: -0.01em; line-height: 1; font-variant-numeric: tabular-nums; }
+.plate-big::before, .plate-big::after { content: ""; position: absolute; top: 50%; width: 8px; height: 8px; margin-top: -4px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #d9d6c9, #8f8c80); }
+.plate-big::before { left: 20px; }
+.plate-big::after { right: 20px; }
+.plate-caption { margin-top: 20px; display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--text-2); }
+.plate-caption b { font-weight: 500; color: var(--text); }
+.facts { display: grid; gap: 0; margin-top: 32px; }
+.facts li { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 24px; padding-block: 16px; border-top: 1px solid var(--line); }
+.facts dt, .facts .k { font-weight: 500; }
+.facts .v { color: var(--text-2); }
+
+/* Prototype band */
+.band { background: var(--band); border-block: 1px solid var(--line); }
+.demo { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+.col-head { display: flex; gap: 12px; align-items: baseline; margin-bottom: 20px; min-height: 48px; }
+.col-num { flex: none; width: 24px; height: 24px; border-radius: 12px; display: grid; place-items: center; font-size: 13px; font-weight: 500; background: var(--surface); border: 1px solid var(--line-strong); font-variant-numeric: tabular-nums; transform: translateY(-2px); }
+.col-title { font-size: 16px; font-weight: 500; line-height: 1.4; }
+.col-sub { font-size: 13px; color: var(--muted); line-height: 1.4; }
+.col-state { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); margin-bottom: 12px; min-height: 20px; }
+.col-state.ok { color: var(--accent-ink); }
+
+/* House app */
+.phone .screen { height: 680px; }
+.chat .chat-body { flex: 1; min-height: 0; overflow-y: auto; }
+.app-head { flex: none; display: flex; align-items: center; gap: 12px; padding: 4px 20px 16px; }
+.app-title { font-size: 16px; font-weight: 500; line-height: 1.3; }
+.app-sub { font-size: 12px; color: var(--muted); line-height: 1.3; }
+.household { flex: none; margin: 0 16px 16px; display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 12px; padding-inline: 12px 8px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); font-size: 14px; }
+.household .ic { color: var(--muted); }
+.household .grow { flex: 1; }
+.stepper { display: inline-flex; align-items: center; gap: 4px; }
+.stepper button { width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--line); background: var(--raised); display: grid; place-items: center; color: var(--text-2); transition: background-color 150ms var(--ease); }
+.stepper button:hover { background: var(--bg); }
+.stepper output { min-width: 28px; text-align: center; font-weight: 500; font-variant-numeric: tabular-nums; }
+
+.seg { display: flex; gap: 2px; padding: 3px; border-radius: 10px; background: var(--raised); }
+.seg button { flex: 1; min-width: 0; height: 34px; border: 0; border-radius: 7px; background: transparent; color: var(--text-2); font-size: 14px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: background-color 150ms var(--ease), color 150ms var(--ease); white-space: nowrap; }
+.seg button:hover { color: var(--text); }
+.seg button[aria-pressed="true"], .seg button[aria-selected="true"] { background: var(--surface); color: var(--text); box-shadow: var(--shadow-sm), inset 0 0 0 1px var(--line); }
+.seg-sm button { height: 30px; font-size: 13px; }
+.app-tabs { flex: none; margin: 0 16px; }
+.app-body { flex: 1; min-height: 0; overflow-y: auto; padding: 16px 16px 24px; }
+
+.list-label { font-size: 13px; color: var(--muted); padding: 4px 4px 8px; }
+.list-label + .rows { margin-bottom: 16px; }
+.rows { display: grid; gap: 4px; }
+.row {
+  width: 100%; text-align: start; display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 10px; align-items: center;
+  padding: 10px; border-radius: 10px; border: 1px solid transparent; background: transparent;
+  transition: background-color 150ms var(--ease), border-color 150ms var(--ease);
+}
+.row:hover { background: var(--surface); }
+.row[aria-pressed="true"] { background: var(--surface); border-color: var(--line-strong); }
+.row-icon { width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center; background: var(--raised); color: var(--text-2); }
+.row-name { display: block; font-size: 15px; font-weight: 500; line-height: 1.35; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row-meta { display: block; font-size: 12px; color: var(--muted); line-height: 1.45; }
+.status { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); white-space: nowrap; }
+.status::before { content: ""; width: 6px; height: 6px; border-radius: 3px; background: currentColor; }
+.status.s-active, .status.s-arrived { color: var(--pos); }
+.status.s-upcoming { color: var(--text-2); }
+.status.s-cancelled, .status.s-ended { color: var(--neg); }
+.row-detail { margin: 4px 0 8px; padding: 12px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); display: grid; gap: 10px; font-size: 13px; color: var(--text-2); }
+.row-detail .line { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.row-detail .line .ic { color: var(--muted); }
+.row-detail .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.link-text { font-family: var(--font-en); font-size: 12px; direction: ltr; unicode-bidi: isolate; user-select: all; overflow-wrap: anywhere; color: var(--text); }
+
+.form { display: grid; gap: 14px; }
+.field { display: grid; gap: 6px; }
+.field > span:first-child, .field-label { font-size: 13px; color: var(--text-2); }
+.field input {
+  width: 100%; height: 40px; padding: 0 12px; border-radius: 8px;
+  border: 1px solid var(--line-strong); background: var(--surface); color: var(--text);
+  font-size: 15px; transition: border-color 150ms var(--ease);
+}
+.field input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.field input[dir="ltr"] { text-align: end; }
+html[lang="en"] .field input[dir="ltr"] { text-align: start; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.hint { font-size: 13px; line-height: 1.6; color: var(--muted); }
+.hint-strip { display: grid; grid-template-columns: repeat(24, 1fr); gap: 2px; margin-top: 8px; }
+.hint-strip i { height: 6px; border-radius: 2px; background: var(--accent); opacity: 0.55; }
+
+/* Gate device */
+.gate { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 20px; display: grid; gap: 16px; box-shadow: var(--shadow-sm); }
+.gate-head { display: flex; align-items: center; gap: 10px; }
+.gate-head .ic { color: var(--muted); }
+.gate-head b { font-weight: 500; }
+.gate-head span { font-size: 13px; color: var(--muted); margin-inline-start: auto; }
+.scanner { border-radius: 12px; background: var(--raised); min-height: 120px; display: grid; place-items: center; padding: 16px; text-align: center; font-size: 14px; color: var(--muted); }
+.result { border-radius: 12px; padding: 16px; display: grid; gap: 12px; animation: rise 360ms var(--ease) both; }
+.result.r-ok { background: var(--pos-bg); }
+.result.r-early { background: var(--warn-bg); }
+.result.r-late, .result.r-cancelled, .result.r-ended { background: var(--neg-bg); }
+.res-status { display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 500; line-height: 1.3; }
+.r-ok .res-status { color: var(--pos); }
+.r-early .res-status { color: var(--warn); }
+.r-late .res-status, .r-cancelled .res-status, .r-ended .res-status { color: var(--neg); }
+.res-status .ic { width: 22px; height: 22px; stroke-width: 1.75; }
+.res-desc { font-size: 14px; color: var(--text-2); line-height: 1.6; }
+.res-dl { display: grid; gap: 8px; font-size: 14px; }
+.res-dl > div { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; align-items: center; }
+.res-dl dt { color: var(--muted); font-size: 13px; }
+.res-dl dd { min-width: 0; overflow-wrap: anywhere; }
+.log h3 { font-size: 13px; font-weight: 400; color: var(--muted); margin-bottom: 8px; }
+.log li { display: grid; grid-template-columns: 88px minmax(0, 1fr) auto; gap: 12px; padding-block: 8px; border-top: 1px solid var(--line); font-size: 13px; align-items: center; }
+.log .t { color: var(--muted); font-variant-numeric: tabular-nums; }
+.log .n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.log .empty { display: block; color: var(--muted); }
+
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* Pass types table */
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+table { width: 100%; border-collapse: collapse; min-width: 620px; font-size: 15px; }
+th, td { text-align: start; padding: 16px 20px; vertical-align: top; border-top: 1px solid var(--line); }
+thead th { border-top: 0; font-weight: 500; background: var(--raised); }
+thead th .th { display: inline-flex; align-items: center; gap: 8px; }
+thead th .ic { color: var(--muted); }
+tbody th { font-weight: 400; color: var(--muted); width: 22%; font-size: 14px; }
+tbody td { color: var(--text); width: 39%; }
+
+/* Rollout */
+.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; counter-reset: step; }
+.steps li { counter-increment: step; display: grid; gap: 12px; align-content: start; padding-top: 16px; border-top: 2px solid var(--line-strong); font-size: 16px; line-height: 1.6; }
+.steps li:first-child { border-top-color: var(--accent); }
+.steps li::before { content: counter(step); font-size: 14px; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+.scope { margin-top: 48px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; padding-top: 24px; border-top: 1px solid var(--line); }
+.scope h3 { font-size: 16px; }
+.scope p { color: var(--text-2); }
+
+.foot { padding-block: 32px 48px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+/* Toast */
+.toast {
+  position: fixed; inset-inline: 0; margin-inline: auto; width: max-content; max-width: calc(100% - 32px);
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 16px; border-radius: 12px; background: var(--text); color: var(--bg);
+  font-size: 14px; box-shadow: var(--shadow-lg);
+  opacity: 0; transform: translateY(8px); pointer-events: none;
+  transition: opacity 220ms var(--ease), transform 220ms var(--ease);
+  z-index: 20;
+}
+.toast.show { opacity: 1; transform: none; }
+.toast .ic { color: inherit; }
+
+@media (max-width: 1080px) {
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 48px; padding-block: 32px 64px; }
+  .hero-visual { justify-content: flex-start; }
+  .demo { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .demo > :first-child { grid-row: span 2; }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+  .split, .house, .scope { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .demo { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+  .demo > :first-child { grid-row: auto; }
+  #gate > .col-state { display: none; }
+  .demo .phone, .demo .mail, .demo .gate { max-width: 420px; }
+}
+@media (max-width: 560px) {
+  .hero h1 { font-size: 38px; }
+  html[lang="ar"] .hero h1 { font-size: 36px; }
+  .hero-sub { font-size: 17px; }
+  .section { padding-block: 56px; }
+  .section h2 { font-size: 26px; }
+  .frictions li { font-size: 16px; }
+  .facts li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .steps { grid-template-columns: minmax(0, 1fr); }
+  .brand-meta { display: none; }
+  .plate-big b { font-size: 56px; }
+  .phone .screen { height: 640px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
+}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div>
+        <div class="brand-name" data-t="brand"></div>
+        <div class="brand-meta" data-t="brandMeta"></div>
+      </div>
+    </div>
+    <button class="lang-btn" id="lang-btn" type="button"></button>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1 data-t="heroTitle"></h1>
+      <p class="hero-sub" data-t="heroSub"></p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#try" data-t="heroCta"></a>
+        <a class="btn btn-quiet" href="#rollout" data-t="heroCta2"></a>
+      </div>
+    </div>
+    <div class="hero-visual" id="hero-visual"></div>
+  </section>
+</div>
+
+<div class="wrap"><hr class="rule"></div>
+
+<section class="section">
+  <div class="wrap split">
+    <div class="section-head">
+      <h2 data-t="problemTitle"></h2>
+      <p class="lede" data-t="problemSub"></p>
+    </div>
+    <ul class="frictions" id="frictions"></ul>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap house">
+    <figure>
+      <div class="plate-scene">
+        <div class="plate-big" aria-label="B-14"><b>B‑14</b></div>
+        <div class="plate-caption"><span id="plate-res-label"></span><b class="num" id="plate-res">5</b></div>
+      </div>
+    </figure>
+    <div>
+      <div class="section-head" style="margin-bottom:0">
+        <h2 data-t="houseTitle"></h2>
+        <p class="lede" data-t="houseSub"></p>
+      </div>
+      <ul class="facts" id="facts"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="section band" id="try">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 data-t="demoTitle"></h2>
+      <p class="lede" data-t="demoSub"></p>
+    </div>
+    <div class="demo">
+      <div>
+        <div class="col-head"><span class="col-num">1</span><div><div class="col-title" data-t="col1"></div><div class="col-sub" data-t="col1d"></div></div></div>
+        <div class="phone"><div class="screen app" id="app"></div></div>
+      </div>
+      <div>
+        <div class="col-head"><span class="col-num">2</span><div><div class="col-title" data-t="col2"></div><div class="col-sub" data-t="col2d"></div></div></div>
+        <div id="visitor"></div>
+      </div>
+      <div>
+        <div class="col-head"><span class="col-num">3</span><div><div class="col-title" data-t="col3"></div><div class="col-sub" data-t="col3d"></div></div></div>
+        <div id="gate"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 data-t="typesTitle"></h2>
+    </div>
+    <div class="table-wrap" id="types"></div>
+  </div>
+</section>
+
+<section class="section" id="rollout" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 data-t="rollTitle"></h2>
+      <p class="lede" data-t="rollSub"></p>
+    </div>
+    <ol class="steps" id="steps"></ol>
+    <div class="scope">
+      <h3 data-t="outTitle"></h3>
+      <p data-t="outBody"></p>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <footer class="foot">
+    <span data-t="footer"></span>
+    <span data-t="footNote"></span>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- Copy ---------- */
+  const T = {
+    ar: {
+      brand: "بوابة البساتين",
+      brandMeta: "مقترح لإدارة المجمع",
+      langBtn: "English",
+      heroTitle: "تصريح الزائر يصدر من البيت نفسه",
+      heroSub: "لكل بيت في البساتين حساب واحد. منه يدعو أهل البيت زائرهم برسالة واتساب أو بريد إلكتروني فيها رمز QR، فيمسحه الحارس عند البوابة بدل الاتصال بالبيت. وفي المناسبات، رمز واحد يُدخل كل الضيوف لمدة 24 ساعة.",
+      heroCta: "جرّب حساب البيت",
+      heroCta2: "خطة التطبيق",
+
+      problemTitle: "ما يحدث عند البوابة اليوم",
+      problemSub: "الحارس هو من يقرر من يدخل، ووسيلته الوحيدة للتحقق هي الاتصال.",
+      f1: "يتصل الحارس بالبيت للتحقق من كل زائر",
+      f2: "ينتظر الزائر عند الحاجز حتى يرد أحد من البيت",
+      f3: "في المناسبات يتكرر الاتصال مع كل سيارة تصل",
+      f4: "لا يبقى سجل بمن دخل ولا بالبيت الذي دعاه",
+
+      houseTitle: "حساب واحد لكل بيت",
+      houseSub: "الحساب باسم البيت لا باسم المالك. إذا انتقلت عائلة، تعيد الإدارة تهيئة الحساب للعائلة التالية ويبقى رقم البيت كما هو.",
+      h1k: "عدد المقيمين", h1v: "يحدده أهل البيت ويعدّلونه متى تغيّر",
+      h2k: "دخول مشترك", h2v: "أي فرد في البيت يستطيع إرسال التصاريح من الحساب نفسه",
+      h3k: "سجل لكل بيت", h3v: "كل تصريح وكل دخول يُسجَّل برقم البيت",
+      residents: "المقيمون",
+
+      demoTitle: "جرّبه من جهة البيت",
+      demoSub: "أرسل دعوة أو أنشئ تصريح مناسبة، وشاهد ما يصل إلى الزائر وما يراه الحارس. الأسماء والأرقام هنا أمثلة.",
+      col1: "البيت B‑14", col1d: "يرسل التصريح",
+      col2: "الزائر", col2d: "يستلمه على جواله",
+      col3: "البوابة الرئيسية", col3d: "يمسحه الحارس",
+
+      appTitle: "بيت B‑14", appSub: "حساب البيت",
+      tabPasses: "التصاريح", tabInvite: "دعوة زائر", tabGathering: "مناسبة",
+      listCurrent: "السارية والقادمة", listPast: "السابقة", listEmpty: "لا توجد تصاريح سارية",
+      s_active: "سارٍ الآن", s_upcoming: "قادم", s_expired: "منتهٍ", s_cancelled: "ملغى", s_arrived: "وصل", s_ended: "أُنهي",
+      viaWa: "عبر واتساب", viaEmail: "عبر البريد", viaLink: "رابط مشترك",
+      entriesN: "عدد الدخول: {n}",
+      fName: "اسم الزائر", fVia: "الإرسال عبر", wa: "واتساب", email: "البريد",
+      fPhone: "رقم الجوال", fEmail: "البريد الإلكتروني", fDate: "التاريخ", fFrom: "من", fTo: "إلى",
+      inviteHint: "يعمل التصريح خلال هذه الفترة فقط، ويمكن إلغاؤه قبلها.",
+      sendBtn: "إرسال التصريح",
+      sentToast: "أُرسل التصريح إلى {name} {via}",
+      needName: "اكتب اسم الزائر أولًا",
+      gName: "اسم المناسبة", gDate: "اليوم", gStart: "تبدأ الساعة",
+      gHint: "يعمل الرمز 24 ساعة من وقت البداية لكل من يحمل الرابط، ويُحسب كل دخول.",
+      gBtn: "إنشاء تصريح المناسبة", gToast: "أُنشئ تصريح المناسبة. انسخ الرابط وشاركه مع ضيوفك",
+      copyLink: "نسخ الرابط", copied: "نُسخ الرابط", copyFail: "حدد الرابط وانسخه يدويًا",
+      endNow: "إنهاء الآن", cancelPass: "إلغاء التصريح", cancelledToast: "أُلغي التصريح", endedToast: "أُنهي تصريح المناسبة",
+
+      today: "اليوم", tomorrow: "غدًا", yesterday: "أمس",
+      win: "{day}، {from} إلى {to}",
+      gwin: "{day} {from}، لمدة 24 ساعة",
+      whenAt: "{day} {time}",
+      stripUpcoming: "تبدأ الـ 24 ساعة {when}",
+      stripActive: "متبقٍ {h} من 24 ساعة",
+      stripOver: "انتهت الـ 24 ساعة",
+
+      passVisitor: "تصريح زائر", passGathering: "تصريح مناسبة", compound: "مجمع البساتين",
+      passShow: "أبرز الرمز عند البوابة الرئيسية",
+      namePh: "اسم الزائر",
+
+      senderName: "بوابة البساتين", senderSub: "رسالة آلية",
+      msgVisitor: "مرحبًا {name}، دعاك بيت B‑14 لزيارة مجمع البساتين. أبرز هذا الرمز عند البوابة الرئيسية.",
+      hostChat: "دعوة من بيت B‑14", hostSub: "رسالة مُعاد توجيهها",
+      msgGathering: "هذا رمز الدخول لـ{name}. أبرزه عند البوابة، ويعمل حتى {until}.",
+      mailFrom: "من", mailTo: "إلى", mailSubject: "تصريح زيارتك {day}",
+      mailBody: "مرحبًا {name}، دعاك بيت B‑14 لزيارة مجمع البساتين. أبرز الرمز أدناه عند البوابة الرئيسية، ولن يحتاج الحارس للاتصال بالبيت.",
+      previewTag: "معاينة قبل الإرسال",
+      sentTag: "وصلت {via}",
+      sharedTag: "يشاركه البيت في محادثاته",
+
+      gateTitle: "البوابة الرئيسية", gateDevice: "جهاز الحارس",
+      arrive: "وقت وصول الزائر", arrOn: "في الموعد", arrEarly: "قبل الموعد", arrLate: "بعد الانتهاء",
+      scanBtn: "مسح التصريح",
+      gateIdle: "وجّه الماسح إلى رمز الزائر",
+      gatePreview: "أرسل التصريح أولًا ليتمكن الحارس من مسحه",
+      r_ok: "اسمح بالدخول", r_early: "لم يبدأ بعد", r_late: "انتهت صلاحيته", r_cancelled: "ألغاه البيت", r_ended: "أنهاه البيت",
+      d_ok_v: "سُجّل الدخول برقم البيت. لا حاجة للاتصال.",
+      d_ok_g: "ضيف مناسبة، وهذا الدخول رقم {n} لهذا التصريح.",
+      d_early: "يبدأ التصريح {when}. اطلب من الزائر العودة في الموعد أو اتصل بالبيت.",
+      d_late: "انتهى التصريح {when}. اتصل بالبيت إن احتاج الزائر للدخول.",
+      d_cancelled: "لا تسمح بالدخول. اتصل بالبيت إن احتاج الأمر.",
+      dtHouse: "البيت", dtVisitor: "الزائر", dtGathering: "المناسبة", dtValid: "الصلاحية", dtArrived: "وقت الوصول",
+      logTitle: "سجل البوابة", logEmpty: "لم يُمسح أي تصريح بعد",
+      lg_ok: "دخل", lg_no: "رُفض",
+
+      typesTitle: "نوعان من التصاريح",
+      thVisitor: "تصريح زائر", thGathering: "تصريح مناسبة",
+      rFor: "لمن", rHow: "كيف يصل", rLong: "مدة الصلاحية", rEntries: "الدخول", rGuard: "ما يراه الحارس", rEnd: "الإلغاء",
+      vFor: "زائر واحد باسمه", vHow: "يرسله النظام برسالة واتساب أو بريد إلكتروني", vLong: "التاريخ والفترة التي يحددها البيت", vEntries: "خلال الفترة فقط", vGuard: "اسم الزائر ورقم البيت", vEnd: "يلغيه البيت في أي وقت",
+      gFor: "كل ضيوف المناسبة", gHow: "رابط يشاركه البيت في محادثاته", gLong: "24 ساعة من وقت البداية", gEntries: "دون حد، ويُحسب كل دخول", gGuard: "ضيف مناسبة، ورقم البيت، وعدد من دخل", gEnd: "ينهيه البيت في أي وقت",
+
+      rollTitle: "خطة التطبيق",
+      rollSub: "أربع خطوات، ولا يتوقف العمل الحالي عند البوابة أثناءها.",
+      st1: "تنشئ الإدارة حسابًا لكل بيت وتسلّم بيانات الدخول لكل عائلة",
+      st2: "تُزوَّد البوابة بجوال أو جهاز لوحي لمسح التصاريح",
+      st3: "تبدأ البيوت بإرسال التصاريح، ويستمر الحارس في الاتصال لمن يصل دون تصريح خلال الشهر الأول",
+      st4: "بعد شهر، تراجع الإدارة سجل البوابة وتقرر متى يصبح التصريح هو الأصل",
+      outTitle: "خارج النطاق حاليًا",
+      outBody: "دخول السكان أنفسهم، وعمّال التوصيل، والمقاولون والعمالة المنزلية. يمكن إضافتها لاحقًا على حساب البيت نفسه.",
+      footer: "مقترح من أحد سكان البساتين لإدارة المجمع، ديسمبر 2026",
+      footNote: "الأسماء والأرقام في النموذج أمثلة"
+    },
+    en: {
+      brand: "Al Basateen Gate",
+      brandMeta: "A proposal for compound management",
+      langBtn: "العربية",
+      heroTitle: "Visitor passes, sent by the house itself",
+      heroSub: "Every house in Al Basateen gets one account. From it, the household invites a visitor by WhatsApp or email with a QR code, and the guard scans it at the gate instead of calling the house. For a gathering, one code lets every guest in for 24 hours.",
+      heroCta: "Try the house account",
+      heroCta2: "See the rollout",
+
+      problemTitle: "What happens at the gate today",
+      problemSub: "The guard decides who gets in, and the only way to check is a phone call.",
+      f1: "The guard calls the house to check every visitor",
+      f2: "The visitor waits at the barrier until someone at home answers",
+      f3: "At a gathering, that call repeats for every car",
+      f4: "Nothing records who came in or which house invited them",
+
+      houseTitle: "One account per house",
+      houseSub: "The account belongs to the house, not the owner. When a family moves out, management resets it for the next household and the house number stays the same.",
+      h1k: "Household size", h1v: "Set by the household and updated when it changes",
+      h2k: "Shared login", h2v: "Anyone at home can send passes from the same account",
+      h3k: "A log per house", h3v: "Every pass and every entry is recorded against the house number",
+      residents: "Residents",
+
+      demoTitle: "Try it from the house side",
+      demoSub: "Send an invite or create a gathering pass, then see what the visitor receives and what the guard sees. Names and numbers here are examples.",
+      col1: "House B‑14", col1d: "Sends the pass",
+      col2: "The visitor", col2d: "Receives it on their phone",
+      col3: "Main gate", col3d: "The guard scans it",
+
+      appTitle: "House B‑14", appSub: "House account",
+      tabPasses: "Passes", tabInvite: "Invite", tabGathering: "Gathering",
+      listCurrent: "Active and upcoming", listPast: "Earlier", listEmpty: "No active passes",
+      s_active: "Active now", s_upcoming: "Upcoming", s_expired: "Expired", s_cancelled: "Cancelled", s_arrived: "Arrived", s_ended: "Ended",
+      viaWa: "by WhatsApp", viaEmail: "by email", viaLink: "Shared link",
+      entriesN: "{n} entries",
+      fName: "Visitor name", fVia: "Send by", wa: "WhatsApp", email: "Email",
+      fPhone: "Mobile number", fEmail: "Email address", fDate: "Date", fFrom: "From", fTo: "Until",
+      inviteHint: "The pass only works during this window, and the house can cancel it before then.",
+      sendBtn: "Send pass",
+      sentToast: "Pass sent to {name} {via}",
+      needName: "Enter the visitor's name first",
+      gName: "Gathering name", gDate: "Day", gStart: "Starts at",
+      gHint: "The code works for 24 hours from the start for anyone with the link, and every entry is counted.",
+      gBtn: "Create gathering pass", gToast: "Gathering pass created. Copy the link and share it with your guests",
+      copyLink: "Copy link", copied: "Link copied", copyFail: "Select the link and copy it by hand",
+      endNow: "End now", cancelPass: "Cancel pass", cancelledToast: "Pass cancelled", endedToast: "Gathering pass ended",
+
+      today: "Today", tomorrow: "Tomorrow", yesterday: "Yesterday",
+      win: "{day}, {from} to {to}",
+      gwin: "{day} {from}, for 24 hours",
+      whenAt: "{day} {time}",
+      stripUpcoming: "The 24 hours start {when}",
+      stripActive: "{h} of 24 hours left",
+      stripOver: "The 24 hours are over",
+
+      passVisitor: "Visitor pass", passGathering: "Gathering pass", compound: "Al Basateen",
+      passShow: "Show this code at the main gate",
+      namePh: "Visitor name",
+
+      senderName: "Al Basateen Gate", senderSub: "Automated message",
+      msgVisitor: "Hello {name}, house B‑14 has invited you to Al Basateen. Show this code at the main gate.",
+      hostChat: "Invite from house B‑14", hostSub: "Forwarded",
+      msgGathering: "Here is the gate code for {name}. Show it at the gate. It works until {until}.",
+      mailFrom: "From", mailTo: "To", mailSubject: "Your visitor pass for {day}",
+      mailBody: "Hello {name}, house B‑14 has invited you to Al Basateen. Show the code below at the main gate and the guard won't need to call the house.",
+      previewTag: "Preview before sending",
+      sentTag: "Delivered {via}",
+      sharedTag: "Shared by the house in its own chats",
+
+      gateTitle: "Main gate", gateDevice: "Guard's device",
+      arrive: "Visitor arrives", arrOn: "On time", arrEarly: "Too early", arrLate: "After it ends",
+      scanBtn: "Scan pass",
+      gateIdle: "Point the scanner at the visitor's code",
+      gatePreview: "Send the pass first so the guard can scan it",
+      r_ok: "Let in", r_early: "Not valid yet", r_late: "Expired", r_cancelled: "Cancelled by the house", r_ended: "Ended by the house",
+      d_ok_v: "Entry logged against the house. No call needed.",
+      d_ok_g: "Gathering guest. This is entry {n} on this pass.",
+      d_early: "The pass starts {when}. Ask the visitor to come back then, or call the house.",
+      d_late: "The pass ended {when}. Call the house if the visitor still needs to come in.",
+      d_cancelled: "Don't let in. Call the house if needed.",
+      dtHouse: "House", dtVisitor: "Visitor", dtGathering: "Gathering", dtValid: "Valid", dtArrived: "Arrived at",
+      logTitle: "Gate log", logEmpty: "No passes scanned yet",
+      lg_ok: "In", lg_no: "Refused",
+
+      typesTitle: "Two kinds of pass",
+      thVisitor: "Visitor pass", thGathering: "Gathering pass",
+      rFor: "For", rHow: "How it arrives", rLong: "How long it works", rEntries: "Entries", rGuard: "What the guard sees", rEnd: "Cancelling",
+      vFor: "One named visitor", vHow: "Sent by the system by WhatsApp or email", vLong: "The date and time window the house sets", vEntries: "Only within the window", vGuard: "The visitor's name and the house number", vEnd: "The house can cancel it at any time",
+      gFor: "Every guest of the gathering", gHow: "A link the house shares in its own chats", gLong: "24 hours from the start time", gEntries: "No limit, each one counted", gGuard: "Gathering guest, the house number and the count so far", gEnd: "The house can end it at any time",
+
+      rollTitle: "Rollout",
+      rollSub: "Four steps. The gate keeps working the way it does today while they happen.",
+      st1: "Management creates an account for each house and hands each household its login",
+      st2: "The gate gets a phone or tablet to scan passes",
+      st3: "Houses start sending passes. For the first month, the guard still calls for visitors who arrive without one",
+      st4: "After a month, management reviews the gate log and decides when a pass becomes the rule",
+      outTitle: "Not covered for now",
+      outBody: "Residents' own entry, delivery drivers, contractors and domestic staff. These can be added later on the same house account.",
+      footer: "A proposal from an Al Basateen resident to compound management, December 2026",
+      footNote: "Names and numbers in the prototype are examples"
+    }
+  };
+
+  const ICON = {
+    check: '<path d="M20 6 9 17l-5-5"/>',
+    checks: '<path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/>',
+    x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+    plus: '<path d="M5 12h14"/><path d="M12 5v14"/>',
+    minus: '<path d="M5 12h14"/>',
+    mail: '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
+    msg: '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
+    link: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
+    copy: '<rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+    users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+    scan: '<path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/>',
+    phone: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>',
+    clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+    file: '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m14.5 12.5-5 5"/><path d="m9.5 12.5 5 5"/>',
+    send: '<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
+    lang: '<path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/>',
+    ban: '<circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/>',
+    alert: '<circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/>'
+  };
+  const ic = (n, cls) => `<svg class="ic ${cls || ""}" viewBox="0 0 24 24" aria-hidden="true">${ICON[n]}</svg>`;
+
+  /* ---------- State ---------- */
+  let lang = "ar";
+  try { const s = localStorage.getItem("basateen-lang"); if (s === "en" || s === "ar") lang = s; } catch (e) {}
+
+  const t = (k, v) => {
+    let s = (T[lang] && T[lang][k]) ?? T.en[k] ?? k;
+    if (v) s = s.replace(/\{(\w+)\}/g, (m, p) => (v[p] ?? ""));
+    return s;
+  };
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const N = n => (n == null ? "" : typeof n === "string" ? n : n[lang]);
+  const first = n => N(n).trim().split(/\s+/)[0] || "";
+  const HOUR = 36e5;
+  const CODE_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  const newCode = () => Array.from({ length: 4 }, () => CODE_CHARS[Math.floor(Math.random() * CODE_CHARS.length)]).join("");
+  const pad = n => String(n).padStart(2, "0");
+  const ymd = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const parseLocal = (date, time) => {
+    const [y, m, d] = (date || ymd(new Date())).split("-").map(Number);
+    const [hh, mm] = (time || "00:00").split(":").map(Number);
+    return new Date(y, m - 1, d, hh || 0, mm || 0, 0, 0);
+  };
+
+  const NOW = new Date();
+  function at(dayOffset, h, m) { const d = new Date(NOW); d.setDate(d.getDate() + dayOffset); d.setHours(h, m || 0, 0, 0); return d; }
+  const plus = (d, h) => new Date(d.getTime() + h * HOUR);
+
+  const activeStart = new Date(NOW); activeStart.setMinutes(0, 0, 0); activeStart.setHours(activeStart.getHours() - 1);
+  const toThu = ((4 - NOW.getDay() + 7) % 7) || 7;
+  const toFri = ((5 - NOW.getDay() + 7) % 7) || 7;
+
+  let passes = [
+    { id: "p1", kind: "visitor", name: { ar: "خالد الحربي", en: "Khalid Al-Harbi" }, via: "wa", contact: "+966 55 214 7730", start: activeStart, end: plus(activeStart, 3), code: "7KQ2", entries: [] },
+    { id: "p2", kind: "visitor", name: { ar: "نورة السبيعي", en: "Noura Al-Subaie" }, via: "email", contact: "noura.s@example.com", start: at(1, 16), end: at(1, 19), code: "M4TD", entries: [] },
+    { id: "p3", kind: "gathering", name: { ar: "عشاء التخرّج", en: "Graduation dinner" }, via: "link", start: at(toThu, 17), end: plus(at(toThu, 17), 24), code: "R9WX", entries: [] },
+    { id: "p4", kind: "visitor", name: { ar: "عبدالله العتيبي", en: "Abdullah Al-Otaibi" }, via: "wa", contact: "+966 50 880 1942", start: at(-1, 20), end: at(-1, 23), code: "H2PB", entries: [at(-1, 20, 24)] },
+    { id: "p5", kind: "gathering", name: { ar: "اجتماع العائلة", en: "Family gathering" }, via: "link", start: at(-6, 16), end: plus(at(-6, 16), 24), code: "C6LN", entries: Array.from({ length: 31 }, (_, i) => at(-6, 16, 20 + i * 4)) }
+  ];
+
+  let log = [
+    { name: { ar: "عبدالله العتيبي", en: "Abdullah Al-Otaibi" }, time: at(-1, 20, 24), ok: true }
+  ];
+
+  const S = {
+    tab: "passes",
+    selected: "p1",
+    residents: 5,
+    arrival: "on",
+    result: null,
+    draft: { name: { ar: "سارة القحطاني", en: "Sara Al-Qahtani" }, via: "wa", phone: "+966 54 377 0215", email: "sara.q@example.com", date: ymd(NOW), from: "19:00", to: "22:00", code: newCode() },
+    gdraft: { name: { ar: "عشاء العائلة", en: "Family dinner" }, date: ymd(at(toFri, 0)), time: "17:00", code: newCode() }
+  };
+
+  /* ---------- Formatting ---------- */
+  const loc = () => (lang === "ar" ? "ar-SA-u-ca-gregory-nu-latn" : "en-GB");
+  const fTime = d => new Intl.DateTimeFormat(loc(), { hour: "numeric", minute: "2-digit", hour12: true }).format(d);
+  function fDay(d) {
+    const a = new Date(d); a.setHours(0, 0, 0, 0);
+    const b = new Date(); b.setHours(0, 0, 0, 0);
+    const diff = Math.round((a - b) / 864e5);
+    if (diff === 0) return t("today");
+    if (diff === 1) return t("tomorrow");
+    if (diff === -1) return t("yesterday");
+    return new Intl.DateTimeFormat(loc(), { weekday: "short", day: "numeric", month: "short" }).format(d);
+  }
+  const fWhen = d => t("whenAt", { day: fDay(d), time: fTime(d) });
+  const windowText = p => p.kind === "gathering"
+    ? t("gwin", { day: fDay(p.start), from: fTime(p.start) })
+    : t("win", { day: fDay(p.start), from: fTime(p.start), to: fTime(p.end) });
+  const viaText = v => t(v === "wa" ? "viaWa" : v === "email" ? "viaEmail" : "viaLink");
+  const passUrl = p => `https://gate.basateen.example/${p.kind === "gathering" ? "g" : "p"}/B14-${p.code}`;
+
+  function status(p, when) {
+    const n = when || new Date();
+    if (p.cancelled) return p.kind === "gathering" ? "ended" : "cancelled";
+    if (n < p.start) return "upcoming";
+    if (n > p.end) return p.kind === "visitor" && p.entries.length ? "arrived" : "expired";
+    if (p.kind === "visitor" && p.entries.length) return "arrived";
+    return "active";
+  }
+  const isPast = p => p.cancelled || new Date() > p.end;
+
+  /* ---------- QR ---------- */
+  function qrSvg(text) {
+    let n, cells = [];
+    try {
+      const q = qrcode(0, "M"); q.addData(text); q.make();
+      n = q.getModuleCount();
+      for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) cells.push([c, r]);
+    } catch (e) {
+      n = 25; let h = 0;
+      for (const ch of text) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+      const finder = (r, c) => [[0, 0], [0, 18], [18, 0]].some(([fr, fc]) => r >= fr && r < fr + 7 && c >= fc && c < fc + 7);
+      for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+        if (finder(r, c)) {
+          const fr = r < 7 ? 0 : 18, fc = c < 7 ? 0 : 18, rr = r - fr, cc = c - fc;
+          if (rr === 0 || rr === 6 || cc === 0 || cc === 6 || (rr >= 2 && rr <= 4 && cc >= 2 && cc <= 4)) cells.push([c, r]);
+        } else { h = (h * 1103515245 + 12345) >>> 0; if ((h >>> 16) & 1) cells.push([c, r]); }
+      }
+    }
+    const d = cells.map(([c, r]) => `M${c} ${r}h1v1h-1z`).join("");
+    return `<svg viewBox="-1 -1 ${n + 2} ${n + 2}" shape-rendering="crispEdges" role="img" aria-label="QR"><rect x="-1" y="-1" width="${n + 2}" height="${n + 2}" fill="#fbfaf6"/><path d="${d}" fill="#14231b"/></svg>`;
+  }
+
+  /* A palm frond drawn as line work, reused faintly on every pass */
+  const FROND = (() => {
+    const P0 = [8, 112], P1 = [70, 70], P2 = [146, 8];
+    const q = (tt, i) => (1 - tt) * (1 - tt) * P0[i] + 2 * (1 - tt) * tt * P1[i] + tt * tt * P2[i];
+    let d = `M${P0[0]} ${P0[1]} Q${P1[0]} ${P1[1]} ${P2[0]} ${P2[1]}`;
+    for (let k = 1; k <= 13; k++) {
+      const tt = 0.1 + k * 0.064, x = q(tt, 0), y = q(tt, 1);
+      const dx = q(tt + 0.01, 0) - x, dy = q(tt + 0.01, 1) - y, len = Math.hypot(dx, dy);
+      const ux = dx / len, uy = dy / len, L = 34 * (1 - tt * 0.55);
+      const a1 = [x + (-uy) * L + ux * L * 0.55, y + ux * L + uy * L * 0.55];
+      const a2 = [x + uy * L + ux * L * 0.55, y - ux * L + uy * L * 0.55];
+      d += `M${x.toFixed(1)} ${y.toFixed(1)}Q${(x - uy * L * 0.4).toFixed(1)} ${(y + ux * L * 0.4).toFixed(1)} ${a1[0].toFixed(1)} ${a1[1].toFixed(1)}`;
+      d += `M${x.toFixed(1)} ${y.toFixed(1)}Q${(x + uy * L * 0.4).toFixed(1)} ${(y - ux * L * 0.4).toFixed(1)} ${a2[0].toFixed(1)} ${a2[1].toFixed(1)}`;
+    }
+    return `<svg class="pass-frond" viewBox="0 0 150 120" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`;
+  })();
+
+  /* ---------- Pieces ---------- */
+  function strip(p) {
+    const n = new Date();
+    const gone = Math.max(0, Math.min(24, Math.floor((n - p.start) / HOUR)));
+    let label;
+    if (p.cancelled || n > p.end) label = t("stripOver");
+    else if (n < p.start) label = t("stripUpcoming", { when: fWhen(p.start) });
+    else label = t("stripActive", { h: Math.max(1, Math.ceil((p.end - n) / HOUR)) });
+    const over = p.cancelled || n > p.end;
+    let cells = "";
+    for (let i = 0; i < 24; i++) cells += `<i class="${over || i < gone ? "gone" : ""}"></i>`;
+    return `<div class="strip"><div class="strip-cells">${cells}</div><div class="strip-label">${esc(label)}</div></div>`;
+  }
+
+  function passCard(p) {
+    const g = p.kind === "gathering";
+    const name = N(p.name).trim();
+    return `<article class="pass">
+      ${FROND}
+      <header class="pass-top">
+        <span class="plaque plaque-sm">B‑14</span>
+        <div><div class="pass-type">${t(g ? "passGathering" : "passVisitor")}</div><div class="pass-compound">${t("compound")}</div></div>
+      </header>
+      <div class="pass-main">
+        <div class="pass-name ${name ? "" : "is-empty"}"><bdi>${esc(name || t("namePh"))}</bdi></div>
+        <div class="pass-when">${esc(windowText(p))}</div>
+        ${g ? strip(p) : ""}
+      </div>
+      <div class="pass-perf" aria-hidden="true"></div>
+      <div class="pass-foot">
+        <div class="pass-qr">${qrSvg(passUrl(p))}</div>
+        <div><div class="pass-code">B14‑${esc(p.code)}</div><div class="pass-show">${t("passShow")}</div></div>
+      </div>
+    </article>`;
+  }
+
+  function chatView(p, opts) {
+    const g = p.kind === "gathering";
+    const sentAt = opts.sentAt || new Date();
+    const head = g
+      ? `<div class="chat-avatar"><span class="plaque plaque-sm" style="font-size:10px;height:18px;padding:0 4px">B14</span></div><div><div class="chat-name">${t("hostChat")}</div><div class="chat-sub">${t("hostSub")}</div></div>`
+      : `<div class="chat-avatar"><span class="brand-mark"></span></div><div><div class="chat-name">${t("senderName")}</div><div class="chat-sub">${t("senderSub")}</div></div>`;
+    const text = g
+      ? t("msgGathering", { name: `<bdi>${esc(N(p.name) || t("passGathering"))}</bdi>`, until: esc(fWhen(p.end)) })
+      : t("msgVisitor", { name: `<bdi>${esc(first(p.name) || "")}</bdi>` });
+    return `<div class="phone"><div class="screen chat">
+      <div class="screen-bar" style="background:var(--surface)"></div>
+      <div class="chat-head">${head}</div>
+      <div class="chat-body">
+        <div class="day-chip">${esc(fDay(sentAt))}</div>
+        <div class="bubble">
+          <p>${text}</p>
+          ${passCard(p)}
+          <div class="bubble-meta"><span class="num">${esc(fTime(sentAt))}</span>${opts.delivered ? ic("checks") : ""}</div>
+        </div>
+      </div>
+    </div></div>`;
+  }
+
+  function mailView(p) {
+    return `<div class="mail">
+      <div class="mail-head">
+        <div>${t("mailFrom")}: <b>${t("senderName")}</b></div>
+        <div>${t("mailTo")}: <span class="link-text">${esc(p.contact || "")}</span></div>
+        <div class="mail-subject">${esc(t("mailSubject", { day: fDay(p.start) }))}</div>
+      </div>
+      <div class="mail-body">
+        <p>${t("mailBody", { name: `<bdi>${esc(first(p.name))}</bdi>` })}</p>
+        ${passCard(p)}
+      </div>
+    </div>`;
+  }
+
+  /* ---------- Subject shown in columns 2 and 3 ---------- */
+  function draftPass() {
+    const d = S.draft;
+    const start = parseLocal(d.date, d.from);
+    let end = parseLocal(d.date, d.to);
+    if (end <= start) end = plus(end, 24);
+    return { id: "draft", kind: "visitor", preview: true, name: d.name, via: d.via, contact: d.via === "wa" ? d.phone : d.email, start, end, code: d.code, entries: [] };
+  }
+  function draftGathering() {
+    const g = S.gdraft;
+    const start = parseLocal(g.date, g.time);
+    return { id: "gdraft", kind: "gathering", preview: true, name: g.name, via: "link", start, end: plus(start, 24), code: g.code, entries: [] };
+  }
+  function subject() {
+    if (S.tab === "invite") return draftPass();
+    if (S.tab === "gathering") return draftGathering();
+    return passes.find(p => p.id === S.selected) || passes[0];
+  }
+
+  /* ---------- Column 1: house app ---------- */
+  function renderApp() {
+    const el = document.getElementById("app");
+    const tabs = [["passes", "tabPasses"], ["invite", "tabInvite"], ["gathering", "tabGathering"]];
+    el.innerHTML = `
+      <div class="screen-bar"></div>
+      <div class="app-head">
+        <span class="plaque plaque-md">B‑14</span>
+        <div><div class="app-title">${t("appTitle")}</div><div class="app-sub">${t("appSub")}</div></div>
+      </div>
+      <div class="household">
+        ${ic("users")}<span class="grow">${t("residents")}</span>
+        <div class="stepper">
+          <button type="button" data-act="res-" aria-label="-">${ic("minus")}</button>
+          <output class="num" aria-live="polite">${S.residents}</output>
+          <button type="button" data-act="res+" aria-label="+">${ic("plus")}</button>
+        </div>
+      </div>
+      <div class="seg app-tabs" role="tablist">
+        ${tabs.map(([k, l]) => `<button type="button" role="tab" data-tab="${k}" aria-selected="${S.tab === k}">${t(l)}</button>`).join("")}
+      </div>
+      <div class="app-body" id="app-body">${S.tab === "passes" ? appPasses() : S.tab === "invite" ? appInvite() : appGathering()}</div>`;
+  }
+
+  function rowHtml(p) {
+    const st = status(p);
+    const sel = p.id === S.selected;
+    const icon = p.kind === "gathering" ? "link" : p.via === "email" ? "mail" : "msg";
+    const meta = p.kind === "gathering" && p.entries.length ? `${windowText(p)}` : windowText(p);
+    let detail = "";
+    if (sel) {
+      const lines = [];
+      if (p.kind === "visitor") {
+        lines.push(`<div class="line">${ic(p.via === "email" ? "mail" : "phone")}<span class="link-text">${esc(p.contact)}</span></div>`);
+      } else {
+        lines.push(`<div class="line">${ic("link")}<span class="link-text" id="link-${p.id}">${esc(passUrl(p).replace("https://", ""))}</span></div>`);
+        lines.push(`<div class="line">${ic("users")}<span>${esc(t("entriesN", { n: p.entries.length }))}</span></div>`);
+      }
+      const acts = [];
+      if (!isPast(p)) {
+        if (p.kind === "gathering") acts.push(`<button type="button" class="btn btn-quiet btn-sm" data-act="copy" data-id="${p.id}">${ic("copy")}${t("copyLink")}</button>`);
+        acts.push(`<button type="button" class="btn btn-quiet btn-sm btn-danger" data-act="cancel" data-id="${p.id}">${t(p.kind === "gathering" ? "endNow" : "cancelPass")}</button>`);
+      }
+      detail = `<div class="row-detail">${lines.join("")}${acts.length ? `<div class="actions">${acts.join("")}</div>` : ""}</div>`;
+    }
+    return `<div><button type="button" class="row" data-sel="${p.id}" aria-pressed="${sel}">
+        <span class="row-icon">${ic(icon)}</span>
+        <span style="min-width:0"><span class="row-name"><bdi>${esc(N(p.name))}</bdi></span><span class="row-meta">${esc(meta)}</span></span>
+        <span class="status s-${st}">${t("s_" + st)}</span>
+      </button>${detail}</div>`;
+  }
+
+  function appPasses() {
+    const cur = passes.filter(p => !isPast(p)).sort((a, b) => a.start - b.start);
+    const past = passes.filter(isPast).sort((a, b) => b.start - a.start);
+    return `<div class="list-label">${t("listCurrent")}</div>
+      <div class="rows">${cur.length ? cur.map(rowHtml).join("") : `<div class="hint" style="padding:4px">${t("listEmpty")}</div>`}</div>
+      <div class="list-label">${t("listPast")}</div>
+      <div class="rows">${past.map(rowHtml).join("")}</div>`;
+  }
+
+  function appInvite() {
+    const d = S.draft;
+    const contactField = d.via === "wa"
+      ? `<label class="field"><span>${t("fPhone")}</span><input id="f-contact" type="tel" dir="ltr" autocomplete="off" value="${esc(d.phone)}"></label>`
+      : `<label class="field"><span>${t("fEmail")}</span><input id="f-contact" type="email" dir="ltr" autocomplete="off" value="${esc(d.email)}"></label>`;
+    return `<form class="form" id="invite-form" novalidate>
+      <label class="field"><span>${t("fName")}</span><input id="f-name" type="text" autocomplete="off" value="${esc(N(d.name))}"></label>
+      <div class="field"><span class="field-label">${t("fVia")}</span>
+        <div class="seg seg-sm">
+          <button type="button" data-via="wa" aria-pressed="${d.via === "wa"}">${ic("msg")}${t("wa")}</button>
+          <button type="button" data-via="email" aria-pressed="${d.via === "email"}">${ic("mail")}${t("email")}</button>
+        </div>
+      </div>
+      ${contactField}
+      <label class="field"><span>${t("fDate")}</span><input id="f-date" type="date" value="${esc(d.date)}"></label>
+      <div class="field-row">
+        <label class="field"><span>${t("fFrom")}</span><input id="f-from" type="time" value="${esc(d.from)}"></label>
+        <label class="field"><span>${t("fTo")}</span><input id="f-to" type="time" value="${esc(d.to)}"></label>
+      </div>
+      <p class="hint">${t("inviteHint")}</p>
+      <button class="btn btn-primary btn-block" type="submit">${ic("send", "ic-dir")}${t("sendBtn")}</button>
+    </form>`;
+  }
+
+  function appGathering() {
+    const g = S.gdraft;
+    let cells = ""; for (let i = 0; i < 24; i++) cells += "<i></i>";
+    return `<form class="form" id="gathering-form" novalidate>
+      <label class="field"><span>${t("gName")}</span><input id="g-name" type="text" autocomplete="off" value="${esc(N(g.name))}"></label>
+      <div class="field-row">
+        <label class="field"><span>${t("gDate")}</span><input id="g-date" type="date" value="${esc(g.date)}"></label>
+        <label class="field"><span>${t("gStart")}</span><input id="g-time" type="time" value="${esc(g.time)}"></label>
+      </div>
+      <div><p class="hint">${t("gHint")}</p><div class="hint-strip" aria-hidden="true">${cells}</div></div>
+      <button class="btn btn-primary btn-block" type="submit">${ic("link")}${t("gBtn")}</button>
+    </form>`;
+  }
+
+  /* ---------- Column 2: visitor ---------- */
+  function renderVisitor() {
+    const p = subject();
+    const el = document.getElementById("visitor");
+    let state;
+    if (p.preview) state = `<div class="col-state">${ic("clock")}${t("previewTag")}</div>`;
+    else if (p.kind === "gathering") state = `<div class="col-state">${ic("link")}${t("sharedTag")}</div>`;
+    else state = `<div class="col-state ok">${ic("checks")}${esc(t("sentTag", { via: viaText(p.via) }))}</div>`;
+    const sentAt = p.preview ? new Date() : (p.sentAt || plus(p.start, -2));
+    const view = p.kind === "visitor" && p.via === "email" ? mailView(p) : chatView(p, { delivered: !p.preview, sentAt });
+    el.innerHTML = state + view;
+  }
+
+  /* ---------- Column 3: gate ---------- */
+  function renderGate() {
+    const p = subject();
+    const el = document.getElementById("gate");
+    const arr = [["on", "arrOn"], ["early", "arrEarly"], ["late", "arrLate"]];
+    let screen;
+    if (p.preview) {
+      screen = `<div class="scanner">${t("gatePreview")}</div>`;
+    } else if (S.result && S.result.id === p.id) {
+      screen = resultHtml(p, S.result);
+    } else {
+      screen = `<div class="scanner"><div style="display:grid;gap:8px;justify-items:center">${ic("scan", "ic-18")}${t("gateIdle")}</div></div>`;
+    }
+    const recent = log.slice(-4).reverse();
+    el.innerHTML = `<div class="col-state">&nbsp;</div><div class="gate">
+      <div class="gate-head">${ic("scan")}<b>${t("gateTitle")}</b><span>${t("gateDevice")}</span></div>
+      <div class="field"><span class="field-label">${t("arrive")}</span>
+        <div class="seg seg-sm">${arr.map(([k, l]) => `<button type="button" data-arr="${k}" aria-pressed="${S.arrival === k}">${t(l)}</button>`).join("")}</div>
+      </div>
+      <button type="button" class="btn btn-primary btn-block" data-act="scan" ${p.preview ? "disabled" : ""}>${ic("scan")}${t("scanBtn")}</button>
+      ${screen}
+      <div class="log"><h3>${t("logTitle")}</h3>
+        <ul>${recent.length ? recent.map(l => `<li><span class="t">${esc(fDay(l.time) === t("today") ? fTime(l.time) : fDay(l.time))}</span><span class="n"><bdi>${esc(N(l.name))}</bdi></span><span class="status ${l.ok ? "s-active" : "s-cancelled"}">${t(l.ok ? "lg_ok" : "lg_no")}</span></li>`).join("") : `<li><span class="empty">${t("logEmpty")}</span></li>`}</ul>
+      </div>
+    </div>`;
+  }
+
+  function resultHtml(p, r) {
+    const g = p.kind === "gathering";
+    const icons = { ok: "check", early: "clock", late: "alert", cancelled: "ban", ended: "ban" };
+    let desc;
+    if (r.code === "ok") desc = g ? t("d_ok_g", { n: r.n }) : t("d_ok_v");
+    else if (r.code === "early") desc = t("d_early", { when: fWhen(p.start) });
+    else if (r.code === "late") desc = t("d_late", { when: fWhen(p.end) });
+    else desc = t("d_cancelled");
+    return `<div class="result r-${r.code}" role="status">
+      <div class="res-status">${ic(icons[r.code])}${t("r_" + r.code)}</div>
+      <p class="res-desc">${esc(desc)}</p>
+      <dl class="res-dl">
+        <div><dt>${t("dtHouse")}</dt><dd><span class="plaque plaque-sm">B‑14</span></dd></div>
+        <div><dt>${t(g ? "dtGathering" : "dtVisitor")}</dt><dd><bdi>${esc(N(p.name))}</bdi></dd></div>
+        <div><dt>${t("dtValid")}</dt><dd>${esc(windowText(p))}</dd></div>
+        <div><dt>${t("dtArrived")}</dt><dd>${esc(fWhen(r.time))}</dd></div>
+      </dl>
+    </div>`;
+  }
+
+  /* ---------- Static copy ---------- */
+  function renderStatic() {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    document.querySelectorAll("[data-t]").forEach(n => { n.textContent = t(n.dataset.t); });
+    document.getElementById("lang-btn").innerHTML = `${ic("lang")}<span lang="${lang === "ar" ? "en" : "ar"}">${t("langBtn")}</span>`;
+    document.getElementById("frictions").innerHTML = [["phone", "f1"], ["clock", "f2"], ["users", "f3"], ["file", "f4"]]
+      .map(([i, k]) => `<li>${ic(i, "ic-18")}<span>${t(k)}</span></li>`).join("");
+    document.getElementById("facts").innerHTML = [["h1k", "h1v"], ["h2k", "h2v"], ["h3k", "h3v"]]
+      .map(([k, v]) => `<li><span class="k">${t(k)}</span><span class="v">${t(v)}</span></li>`).join("");
+    document.getElementById("plate-res-label").textContent = t("residents");
+    document.getElementById("plate-res").textContent = S.residents;
+    const rows = [["rFor", "vFor", "gFor"], ["rHow", "vHow", "gHow"], ["rLong", "vLong", "gLong"], ["rEntries", "vEntries", "gEntries"], ["rGuard", "vGuard", "gGuard"], ["rEnd", "vEnd", "gEnd"]];
+    document.getElementById("types").innerHTML = `<table>
+      <thead><tr><th scope="col"><span class="sr"></span></th><th scope="col"><span class="th">${ic("msg")}${t("thVisitor")}</span></th><th scope="col"><span class="th">${ic("link")}${t("thGathering")}</span></th></tr></thead>
+      <tbody>${rows.map(([r, v, g]) => `<tr><th scope="row">${t(r)}</th><td>${t(v)}</td><td>${t(g)}</td></tr>`).join("")}</tbody>
+    </table>`;
+    document.getElementById("steps").innerHTML = ["st1", "st2", "st3", "st4"].map(k => `<li>${t(k)}</li>`).join("");
+
+    const heroPass = { kind: "visitor", name: { ar: "سارة القحطاني", en: "Sara Al-Qahtani" }, via: "wa", start: at(0, 19), end: at(0, 22), code: "5HXA", entries: [] };
+    document.getElementById("hero-visual").innerHTML = chatView(heroPass, { delivered: true, sentAt: at(0, 16, 42) });
+  }
+
+  function renderPeers() { renderVisitor(); renderGate(); }
+  function renderAll() { renderStatic(); renderApp(); renderPeers(); }
+
+  /* ---------- Toast ---------- */
+  let toastTimer;
+  function toast(msg, icon) {
+    const el = document.getElementById("toast");
+    el.innerHTML = `${ic(icon || "check")}<span>${msg}</span>`;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 3200);
+  }
+
+  /* ---------- Events ---------- */
+  document.getElementById("lang-btn").addEventListener("click", () => {
+    lang = lang === "ar" ? "en" : "ar";
+    try { localStorage.setItem("basateen-lang", lang); } catch (e) {}
+    renderAll();
+  });
+
+  document.addEventListener("click", e => {
+    const b = e.target.closest("button");
+    if (!b) return;
+
+    if (b.dataset.tab) { S.tab = b.dataset.tab; S.result = null; renderApp(); renderPeers(); return; }
+    if (b.dataset.sel) { S.selected = b.dataset.sel; S.result = null; renderApp(); renderPeers(); return; }
+    if (b.dataset.via) { S.draft.via = b.dataset.via; renderApp(); renderPeers(); return; }
+    if (b.dataset.arr) { S.arrival = b.dataset.arr; S.result = null; renderGate(); return; }
+
+    const act = b.dataset.act;
+    if (act === "res-" || act === "res+") {
+      S.residents = Math.max(1, Math.min(30, S.residents + (act === "res+" ? 1 : -1)));
+      renderApp();
+      document.getElementById("plate-res").textContent = S.residents;
+      const btn = document.querySelector(`[data-act="${act}"]`); if (btn) btn.focus();
+      return;
+    }
+    if (act === "cancel") {
+      const p = passes.find(x => x.id === b.dataset.id);
+      if (p) { p.cancelled = true; toast(t(p.kind === "gathering" ? "endedToast" : "cancelledToast")); S.result = null; renderApp(); renderPeers(); }
+      return;
+    }
+    if (act === "copy") {
+      const p = passes.find(x => x.id === b.dataset.id);
+      if (!p) return;
+      const url = passUrl(p);
+      const fallback = () => {
+        const span = document.getElementById("link-" + p.id);
+        if (span) { const r = document.createRange(); r.selectNodeContents(span); const s = window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+        toast(t("copyFail"), "copy");
+      };
+      try { navigator.clipboard.writeText(url).then(() => toast(t("copied"), "copy"), fallback); } catch (err) { fallback(); }
+      return;
+    }
+    if (act === "scan") {
+      const p = subject();
+      if (!p || p.preview) return;
+      const time = S.arrival === "early" ? plus(p.start, -2)
+        : S.arrival === "late" ? plus(p.end, 0.5)
+        : (new Date() >= p.start && new Date() <= p.end ? new Date() : new Date(p.start.getTime() + 10 * 60000));
+      let code;
+      if (p.cancelled) code = p.kind === "gathering" ? "ended" : "cancelled";
+      else if (time < p.start) code = "early";
+      else if (time > p.end) code = "late";
+      else code = "ok";
+      let n = 0;
+      if (code === "ok") { p.entries.push(time); n = p.entries.length; }
+      log.push({ name: p.name, time, ok: code === "ok" });
+      S.result = { id: p.id, code, time, n };
+      renderApp(); renderGate();
+      return;
+    }
+  });
+
+  document.addEventListener("input", e => {
+    const id = e.target.id, v = e.target.value;
+    if (id === "f-name") S.draft.name = v;
+    else if (id === "f-contact") { if (S.draft.via === "wa") S.draft.phone = v; else S.draft.email = v; }
+    else if (id === "f-date") S.draft.date = v;
+    else if (id === "f-from") S.draft.from = v;
+    else if (id === "f-to") S.draft.to = v;
+    else if (id === "g-name") S.gdraft.name = v;
+    else if (id === "g-date") S.gdraft.date = v;
+    else if (id === "g-time") S.gdraft.time = v;
+    else return;
+    renderPeers();
+  });
+
+  document.addEventListener("submit", e => {
+    e.preventDefault();
+    if (e.target.id === "invite-form") {
+      const d = draftPass();
+      if (!N(d.name).trim()) { toast(t("needName"), "alert"); document.getElementById("f-name").focus(); return; }
+      const p = Object.assign({}, d, { id: "p" + Date.now(), preview: false, sentAt: new Date(), name: N(d.name).trim() });
+      passes.unshift(p);
+      S.draft = { name: "", via: S.draft.via, phone: "", email: "", date: S.draft.date, from: S.draft.from, to: S.draft.to, code: newCode() };
+      S.tab = "passes"; S.selected = p.id; S.result = null;
+      renderApp(); renderPeers();
+      toast(esc(t("sentToast", { name: first(p.name), via: viaText(p.via) })));
+    } else if (e.target.id === "gathering-form") {
+      const d = draftGathering();
+      const name = N(d.name).trim() || t("passGathering");
+      const p = Object.assign({}, d, { id: "p" + Date.now(), preview: false, sentAt: new Date(), name });
+      passes.unshift(p);
+      S.gdraft = { name: "", date: S.gdraft.date, time: S.gdraft.time, code: newCode() };
+      S.tab = "passes"; S.selected = p.id; S.result = null;
+      renderApp(); renderPeers();
+      toast(esc(t("gToast")), "link");
+    }
+  });
+
+  renderAll();
+})();
+</script>
